@@ -1,23 +1,22 @@
-
 {
   "placeholderImages": [
     {
       "id": "hero-dashboard",
-      "description": "CuanPlus intuitive dashboard mockup",
-      "imageUrl": "https://picsum.photos/seed/cuan-dash/1200/800",
-      "imageHint": "dashboard finance"
+      "description": "CuanPlus personal finance dashboard interface",
+      "imageUrl": "https://picsum.photos/seed/cuan-personal/1200/800",
+      "imageHint": "personal dashboard"
     },
     {
       "id": "problem-manual",
-      "description": "Stressed business owner with manual books",
-      "imageUrl": "https://picsum.photos/seed/cuan-stress/600/400",
-      "imageHint": "stressed person"
+      "description": "Individu bingung melihat struk belanja yang menumpuk",
+      "imageUrl": "https://picsum.photos/seed/cuan-confused/600/400",
+      "imageHint": "confused person"
     },
     {
       "id": "solution-ai",
-      "description": "Modern AI transaction recording interface",
-      "imageUrl": "https://picsum.photos/seed/cuan-ai/600/400",
-      "imageHint": "artificial intelligence"
+      "description": "AI assistant for personal daily spending",
+      "imageUrl": "https://picsum.photos/seed/cuan-app/600/400",
+      "imageHint": "smart app"
     }
   ]
 }

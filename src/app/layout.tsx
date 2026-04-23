@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'CuanPlus - Solusi Pintar Kelola Keuangan',
-  description: 'Pantau pengeluaran, rencanakan tabungan, dan tingkatkan kesehatan finansial Anda dengan asisten AI cerdas.',
+  title: 'CuanPlus - Asisten Keuangan Pribadi Cerdas',
+  description: 'Pantau pengeluaran harian, atur budget tabungan, dan tingkatkan kesehatan finansial pribadi Anda dengan bantuan AI.',
 };
 
 export default function RootLayout({

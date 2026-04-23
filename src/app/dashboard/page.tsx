@@ -63,11 +63,10 @@ export default function DashboardPage() {
 
   const totalBalance = stats.income - stats.expense;
   
-  // Simplified Health Score calculation
-  // 100 base, subtract 1 for every 1% of income spent. If spent > income, score drops.
+  // Health Score calculation for individuals
   const expenseRatio = stats.income > 0 ? (stats.expense / stats.income) * 100 : (stats.expense > 0 ? 100 : 0);
   let healthScore = Math.max(0, Math.min(100, 100 - (expenseRatio * 0.8)));
-  if (stats.income === 0 && stats.expense === 0) healthScore = 50; // Initial state
+  if (stats.income === 0 && stats.expense === 0) healthScore = 50;
 
   if (loading) {
     return (
@@ -88,8 +87,8 @@ export default function DashboardPage() {
           <div className="flex flex-col gap-8">
             {/* Greeting */}
             <div>
-              <h1 className="text-3xl font-bold text-secondary">Selamat Datang, {user.displayName?.split(' ')[0]}!</h1>
-              <p className="text-muted-foreground">Mari tinjau kondisi keuangan Anda hari ini.</p>
+              <h1 className="text-3xl font-bold text-secondary">Halo, {user.displayName?.split(' ')[0]}!</h1>
+              <p className="text-muted-foreground">Mari lihat rangkuman keuangan pribadimu hari ini.</p>
             </div>
 
             {/* Stats Overview */}
@@ -108,9 +107,9 @@ export default function DashboardPage() {
                 
                 {/* Quick Tips */}
                 <div className="p-6 rounded-2xl bg-primary/10 border border-primary/20">
-                  <h3 className="font-bold text-primary mb-2">💡 Tips Keuangan</h3>
+                  <h3 className="font-bold text-primary mb-2">💡 Tips Keuangan Hari Ini</h3>
                   <p className="text-sm text-secondary leading-relaxed">
-                    Terapkan metode 50/30/20. Gunakan 50% untuk kebutuhan, 30% keinginan, dan 20% untuk tabungan/investasi.
+                    Ingat aturan 50/30/20: 50% untuk kebutuhan pokok, 30% untuk keinginan, dan minimal 20% untuk tabungan atau investasi.
                   </p>
                 </div>
               </div>
