@@ -5,34 +5,41 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserProfile",
       "type": "object",
-      "description": "Represents a user's profile information within the CuanPlus application. This entity stores non-sensitive user data and references for financial tracking, assuming an external authentication system manages credentials.",
+      "description": "Represents a user's profile information within the CuanPlus application.",
       "properties": {
         "id": {
-          "type": "string",
-          "description": "Unique identifier for the UserProfile entity."
+          "type": "string"
         },
         "name": {
-          "type": "string",
-          "description": "The full name of the user."
+          "type": "string"
         },
         "email": {
           "type": "string",
-          "description": "The user's primary email address.",
           "format": "email"
         },
         "photoUrl": {
           "type": "string",
-          "description": "URL to the user's profile picture, typically from their authentication provider (e.g., Google).",
           "format": "uri"
+        },
+        "planType": {
+          "type": "string",
+          "enum": ["Basic", "Pro", "Keluarga"],
+          "default": "Basic"
+        },
+        "aiUsageCount": {
+          "type": "number",
+          "default": 0
+        },
+        "isPremium": {
+          "type": "boolean",
+          "default": false
         },
         "createdAt": {
           "type": "string",
-          "description": "Timestamp when the user profile was created.",
           "format": "date-time"
         },
         "updatedAt": {
           "type": "string",
-          "description": "Timestamp when the user profile was last updated.",
           "format": "date-time"
         }
       },
@@ -43,258 +50,39 @@
         "createdAt"
       ]
     },
-    "Category": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Category",
-      "type": "object",
-      "description": "Defines categories for financial transactions (e.g., Food, Salary, Transport). Categories can be system-defined or user-defined.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Category entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the category (e.g., 'Makan', 'Gaji', 'Transportasi')."
-        },
-        "type": {
-          "type": "string",
-          "description": "The type of transactions this category applies to. Can be 'income', 'expense', or 'both'."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to UserProfile. If present, this indicates a user-defined category. If null, it's a system-defined category. (Relationship: UserProfile 1:N Category)"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp when the category was created.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp when the category was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "type",
-        "createdAt"
-      ]
-    },
     "Transaction": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Transaction",
       "type": "object",
-      "description": "Records individual financial movements, categorized as either income or expense. This is the core entity for tracking financial activity.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Transaction entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to UserProfile, indicating which user made this transaction. (Relationship: UserProfile 1:N Transaction)"
-        },
-        "amount": {
-          "type": "number",
-          "description": "The monetary amount of the transaction."
-        },
-        "type": {
-          "type": "string",
-          "description": "The type of the financial movement, either 'income' or 'expense'."
-        },
-        "note": {
-          "type": "string",
-          "description": "A descriptive note about the transaction, often parsed from natural language input."
-        },
-        "transactionDate": {
-          "type": "string",
-          "description": "The date and time when the transaction actually occurred.",
-          "format": "date-time"
-        },
-        "categoryId": {
-          "type": "string",
-          "description": "Reference to Category, classifying the transaction. (Relationship: Category 1:N Transaction)"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp when the transaction record was created.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp when the transaction record was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "amount",
-        "type",
-        "note",
-        "transactionDate",
-        "categoryId",
-        "createdAt"
-      ]
-    },
-    "Budget": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Budget",
-      "type": "object",
-      "description": "Sets a financial limit for a specific category over a defined period, allowing users to plan and manage their spending.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Budget entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to UserProfile, indicating which user owns this budget. (Relationship: UserProfile 1:N Budget)"
-        },
-        "categoryId": {
-          "type": "string",
-          "description": "Reference to Category, specifying which category this budget applies to. (Relationship: Category 1:N Budget)"
-        },
-        "amount": {
-          "type": "number",
-          "description": "The total budgeted amount for the specified category and period."
-        },
-        "startDate": {
-          "type": "string",
-          "description": "The start date of the budget period.",
-          "format": "date-time"
-        },
-        "endDate": {
-          "type": "string",
-          "description": "The end date of the budget period.",
-          "format": "date-time"
-        },
-        "period": {
-          "type": "string",
-          "description": "The recurrence period for the budget (e.g., 'monthly', 'weekly', 'yearly')."
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp when the budget record was created.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp when the budget record was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "categoryId",
-        "amount",
-        "startDate",
-        "endDate",
-        "period",
-        "createdAt"
-      ]
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string" },
+        "note": { "type": "string" },
+        "transactionDate": { "type": "string", "format": "date-time" },
+        "categoryId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
     }
   },
   "auth": {
-    "providers": [
-      "password",
-      "google",
-      "anonymous"
-    ]
+    "providers": ["password", "google", "anonymous"]
   },
   "firestore": {
     "structure": [
       {
         "path": "/users/{userId}",
         "definition": {
-          "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "Stores individual user profile information. The document ID `{userId}` corresponds to the authenticated user's UID. This collection adheres to path-based ownership, where the user can only read/write their own profile."
-        }
-      },
-      {
-        "path": "/users/{userId}/categories/{categoryId}",
-        "definition": {
-          "entityName": "Category",
-          "schema": {
-            "$ref": "#/backend/entities/Category"
-          },
-          "description": "Contains categories specifically created and owned by a user. The `userId` field within each Category document is denormalized to match the `{userId}` in the path, ensuring authorization independence for CRUD operations.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who owns this category."
-            },
-            {
-              "name": "categoryId",
-              "description": "The unique identifier for the user-defined category."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/system_categories/{categoryId}",
-        "definition": {
-          "entityName": "Category",
-          "schema": {
-            "$ref": "#/backend/entities/Category"
-          },
-          "description": "Stores system-defined categories available to all users. These documents do not contain a `userId` or have it null. They are typically publicly readable but require elevated permissions (e.g., admin role) for writing, adhering to structural segregation for QAPs.",
-          "params": [
-            {
-              "name": "categoryId",
-              "description": "The unique identifier for the system-defined category."
-            }
-          ]
+          "entityName": "UserProfile"
         }
       },
       {
         "path": "/users/{userId}/transactions/{transactionId}",
         "definition": {
-          "entityName": "Transaction",
-          "schema": {
-            "$ref": "#/backend/entities/Transaction"
-          },
-          "description": "Records individual financial transactions for a specific user. The `userId` field within each Transaction document is denormalized to match the `{userId}` in the path, providing authorization independence for all transaction operations.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who made this transaction."
-            },
-            {
-              "name": "transactionId",
-              "description": "The unique identifier for the transaction record."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/budgets/{budgetId}",
-        "definition": {
-          "entityName": "Budget",
-          "schema": {
-            "$ref": "#/backend/entities/Budget"
-          },
-          "description": "Defines budget allocations for a user across different categories and periods. The `userId` field within each Budget document is denormalized to match the `{userId}` in the path, ensuring authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who owns this budget."
-            },
-            {
-              "name": "budgetId",
-              "description": "The unique identifier for the budget record."
-            }
-          ]
+          "entityName": "Transaction"
         }
       }
-    ],
-    "reasoning": "The Firestore data structure for CuanPlus is designed to be secure, scalable, and highly debuggable, strictly adhering to the core design principles and mandates."
+    ]
   }
 }
