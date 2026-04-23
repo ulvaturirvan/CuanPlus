@@ -1,10 +1,23 @@
+
 {
   "placeholderImages": [
     {
-      "id": "hero-finance",
-      "description": "Financial management illustration showing growth and stability",
-      "imageUrl": "https://picsum.photos/seed/cuanplus-hero/1200/800",
-      "imageHint": "finance savings"
+      "id": "hero-dashboard",
+      "description": "CuanPlus intuitive dashboard mockup",
+      "imageUrl": "https://picsum.photos/seed/cuan-dash/1200/800",
+      "imageHint": "dashboard finance"
+    },
+    {
+      "id": "problem-manual",
+      "description": "Stressed business owner with manual books",
+      "imageUrl": "https://picsum.photos/seed/cuan-stress/600/400",
+      "imageHint": "stressed person"
+    },
+    {
+      "id": "solution-ai",
+      "description": "Modern AI transaction recording interface",
+      "imageUrl": "https://picsum.photos/seed/cuan-ai/600/400",
+      "imageHint": "artificial intelligence"
     }
   ]
 }
