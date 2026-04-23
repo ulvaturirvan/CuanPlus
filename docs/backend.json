@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "UserProfile": {
@@ -201,6 +202,7 @@
   "auth": {
     "providers": [
       "password",
+      "google",
       "anonymous"
     ]
   },
@@ -293,6 +295,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore data structure for CuanPlus is designed to be secure, scalable, and highly debuggable, strictly adhering to the core design principles and mandates. \n\n**Authorization Independence via Denormalization (Mandate A, Principle 1):**\nAll user-specific data (UserProfile, user-defined Categories, Transactions, and Budgets) are structured under `/users/{userId}/...` paths. Crucially, every document within these user-specific subcollections (e.g., `categories`, `transactions`, `budgets`) explicitly includes a `userId` field. This `userId` field directly corresponds to the `{userId}` wildcard in its path. This denormalization means that security rules can always check `request.auth.uid == resource.data.userId` (or `request.auth.uid == userId` for the user profile document itself) without needing to perform a `get()` operation on a parent document. This eliminates hierarchical authorization dependencies, enabling atomic writes and greatly simplifying security rule logic.\n\nFor `UserProfile` documents, the document ID itself (`{userId}`) directly maps to the `request.auth.uid`, making ownership checks trivial.\n\n**Structural Segregation for QAPs (Mandate B, Principle 4):**\nSecurity Posture: To ensure Query-Ability (QAPs) and simplify security rules, data with different access requirements are stored in separate collections. \n*   **Private User Data:** `/users/{userId}/profiles`, `/users/{userId}/categories`, `/users/{userId}/transactions`, and `/users/{userId}/budgets` hold data private to each user. Rules for these collections will enforce that `request.auth.uid` matches the `userId` in the path and the `userId` field within the document. This makes `list` operations secure as a user can only query their own data.\n*   **System-Defined Categories:** `/system_categories/{categoryId}` is a top-level collection for categories defined by the application (not by users). These categories are intended to be publicly readable by all users but only writable by administrative users (or the system itself). This segregation prevents mixing public and private data, allowing for simple 'read if authenticated, write if admin' rules for this collection. A `list` operation on `/system_categories` is secure because all documents within it share the same (public read) security posture.\n\n**Access Modeling & Predictability (Mandate C & D):**\n*   **Path-Based Ownership:** The primary model is path-based ownership (`/users/{userId}/...`) for all user-owned entities, promoting clarity and straightforward rule implementation.\n*   **Consistent Naming:** Wildcards like `{userId}`, `{categoryId}`, `{transactionId}`, `{budgetId}` are descriptive, ensuring predictable schema and making authorization intent explicit.\n*   **DBAC:** Authorization is solely based on `request.auth.uid` and database fields (`userId`), avoiding custom claims and enhancing debuggability."
+    "reasoning": "The Firestore data structure for CuanPlus is designed to be secure, scalable, and highly debuggable, strictly adhering to the core design principles and mandates."
   }
 }
